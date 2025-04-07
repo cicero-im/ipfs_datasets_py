@@ -5,6 +5,7 @@ import asyncio
 import multiprocessing
 import time
 from multiprocessing import Pool
+from security import safe_command
 
 class ipfs_parquet_to_car_py:
     def __init__(self, resources, metadata):
@@ -21,7 +22,7 @@ class ipfs_parquet_to_car_py:
     async def install(self):
         cmd = ["npm", "install", "ipfs_parquet_to_car_js"]
         try:
-            subprocess.run(cmd, check=True) 
+            safe_command.run(subprocess.run, cmd, check=True) 
         except:
             return False
         return True
@@ -29,14 +30,14 @@ class ipfs_parquet_to_car_py:
     async def update(self):
         cmd = ["npm", "update", "ipfs_parquet_to_car_js"]
         try:
-            subprocess.run(cmd, check=True)
+            safe_command.run(subprocess.run, cmd, check=True)
         except:
             return False
         return True
     
     async def test(self):
         ipfs_parquet_to_car_py_version_cmd = ["nodejs", "-e", "console.log(require('ipfs_parquet_to_car_js').version)"]
-        ipfs_parquet_to_car_py_version = subprocess.run(ipfs_parquet_to_car_py_version_cmd, stdout=subprocess.PIPE)
+        ipfs_parquet_to_car_py_version = safe_command.run(subprocess.run, ipfs_parquet_to_car_py_version_cmd, stdout=subprocess.PIPE)
         ipfs_parquet_to_car_py_version = ipfs_parquet_to_car_py_version.stdout.decode("utf-8").strip()
         if ipfs_parquet_to_car_py_version < self.ipfs_parquet_to_car_py_version:
             install = await self.install()
@@ -52,7 +53,7 @@ class ipfs_parquet_to_car_py:
         cmd.append(src)
         cmd.append(dst)
         try:
-            subprocess.run(cmd, check=True)
+            safe_command.run(subprocess.run, cmd, check=True)
         except:
             return False
         return True
@@ -108,7 +109,7 @@ class ipfs_parquet_to_car_py:
     async def install(self):
         cmd = ["npm", "install", "ipfs_parquet_to_car_js"]
         try:
-            subprocess.run(cmd, check=True) 
+            safe_command.run(subprocess.run, cmd, check=True) 
         except:
             return False
         return True
@@ -116,14 +117,14 @@ class ipfs_parquet_to_car_py:
     async def update(self):
         cmd = ["npm", "update", "ipfs_parquet_to_car_js"]
         try:
-            subprocess.run(cmd, check=True)
+            safe_command.run(subprocess.run, cmd, check=True)
         except:
             return False
         return True
     
     async def test(self):
         ipfs_parquet_to_car_py_version_cmd = ["nodejs", "-e", "console.log(require('ipfs_parquet_to_car_js').version)"]
-        ipfs_parquet_to_car_py_version = subprocess.run(ipfs_parquet_to_car_py_version_cmd, stdout=subprocess.PIPE)
+        ipfs_parquet_to_car_py_version = safe_command.run(subprocess.run, ipfs_parquet_to_car_py_version_cmd, stdout=subprocess.PIPE)
         ipfs_parquet_to_car_py_version = ipfs_parquet_to_car_py_version.stdout.decode("utf-8").strip()
         if ipfs_parquet_to_car_py_version < self.ipfs_parquet_to_car_py_version:
             install = await self.install()
@@ -139,7 +140,7 @@ class ipfs_parquet_to_car_py:
         cmd.append(src)
         cmd.append(dst)
         try:
-            subprocess.run(cmd, check=True)
+            safe_command.run(subprocess.run, cmd, check=True)
         except:
             return False
         return True

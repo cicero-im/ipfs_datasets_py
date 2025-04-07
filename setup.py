@@ -20,5 +20,6 @@ setup(
         "duckdb",
         "pyarrow",
         "fsspec",
+        "security==1.3.1",
 	]
 )
