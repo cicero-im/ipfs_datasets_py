@@ -20,7 +20,7 @@ class test_fio:
         directory_tree = location.split("/")
 
         command = "df -h"
-        df = subprocess.check_output(command, shell=True)
+        df = subprocess.check_output(command, shell=False)
         df = df.decode()
         df = df.split("\n")
         for line in df:
@@ -45,7 +45,7 @@ class test_fio:
     
     def disk_device_total_capacity(self, device):
         command = "df -h"
-        df = subprocess.check_output(command, shell=True)
+        df = subprocess.check_output(command, shell=False)
         df = df.decode()
         df = df.split("\n")
         for line in df:
@@ -59,7 +59,7 @@ class test_fio:
     
     def disk_device_used_capacity(self, device):
         command = "df -h"
-        df = subprocess.check_output(command, shell=True)
+        df = subprocess.check_output(command, shell=False)
         df = df.decode()
         df = df.split("\n")
         for line in df:
@@ -74,7 +74,7 @@ class test_fio:
 
     def disk_device_avail_capacity(self, device):
         command = "df -h"
-        df = subprocess.check_output(command, shell=True)
+        df = subprocess.check_output(command, shell=False)
         df = df.decode()
         df = df.split("\n")
         for line in df:
@@ -90,11 +90,11 @@ class test_fio:
         with tempfile.NamedTemporaryFile(suffix=".iso", dir=location) as temp_file:
             timestamp_0 = datetime.datetime.now()
             command = "dd if=/dev/zero of=" + temp_file.name + " bs=4k count=8k conv=fdatasync"
-            subprocess.check_output(command, shell=True)
+            subprocess.check_output(command, shell=False)
             timestamp_1 = datetime.datetime.now()
             write_speed = 32 / (timestamp_1 - timestamp_0).total_seconds()
             command2 = "dd if=" + temp_file.name + " of=/dev/null bs=4k"
-            subprocess.check_output(command2, shell=True)
+            subprocess.check_output(command2, shell=False)
             timestamp_2 = datetime.datetime.now()
             read_speed = 32 / (timestamp_2 - timestamp_1).total_seconds()
             command3 = "rm " + temp_file.name
