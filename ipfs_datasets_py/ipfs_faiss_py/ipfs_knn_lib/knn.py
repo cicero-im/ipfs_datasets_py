@@ -12,11 +12,11 @@ import sqlite3
 import hashlib
 import math
 from hf_embed import hf_embed as HFEmbed
-import random
 from s3_kit import s3_kit
 from ipfs_kit import ipfs_kit
 import hnswlib
 import pickle
+import secrets
 
 embedding_models = [
     "text-embedding-ada-002",
@@ -809,7 +809,7 @@ class KNN:
 
         model_embedding = self.generate_embedding(query, model, **kwargs)
         node_ids = list(data.keys())
-        random.shuffle(node_ids)
+        secrets.SystemRandom().shuffle(node_ids)
         results = node_ids[:top_k]
 
         return results

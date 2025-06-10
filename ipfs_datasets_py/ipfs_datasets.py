@@ -2,8 +2,9 @@ import os
 import datasets
 import multiprocessing
 from datasets import Dataset, load_dataset, concatenate_datasets, load_from_disk
-import random
 import numpy as np
+import secrets
+
 try:
     from .ipfs_parquet_to_car import ipfs_parquet_to_car_py
 except Exception as e:
@@ -467,17 +468,17 @@ class ipfs_datasets_py:
     async def load_dataset(self, dataset, split=None):
         if split is None:
             try:
-                self.dataset = load_dataset(dataset).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset).shuffle(secrets.SystemRandom().randint(0,65536))
             except:
                 splits = load_dataset(dataset).list_splits()
-                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(secrets.SystemRandom().randint(0,65536))
                 pass
         else:
             try:
-                self.dataset = load_dataset(dataset, split=split).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset, split=split).shuffle(secrets.SystemRandom().randint(0,65536))
             except:
                 splits = load_dataset(dataset).list_splits()
-                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(secrets.SystemRandom().randint(0,65536))
                 pass
         # columns = self.dataset.column_names
         # columns.append("cid")
@@ -486,17 +487,17 @@ class ipfs_datasets_py:
     async def load_original_dataset(self, dataset, split=None):
         if split is None:
             try:
-                self.dataset = load_dataset(dataset ).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset ).shuffle(secrets.SystemRandom().randint(0,65536))
             except:
                 splits = load_dataset(dataset).list_splits()
-                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(secrets.SystemRandom().randint(0,65536))
                 pass
         else:
             try:
-                self.dataset = load_dataset(dataset, split=split).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset, split=split).shuffle(secrets.SystemRandom().randint(0,65536))
             except:
                 splits = load_dataset(dataset).list_splits()
-                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(random.randint(0,65536))
+                self.dataset = load_dataset(dataset, split=splits[0]).shuffle(secrets.SystemRandom().randint(0,65536))
                 pass
         # columns = self.dataset.column_names
         # columns.append("cid")
