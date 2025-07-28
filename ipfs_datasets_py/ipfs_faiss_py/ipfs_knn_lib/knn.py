@@ -3,7 +3,6 @@ import os
 import re
 import json
 from typing import Any
-import requests
 from io import StringIO
 import pandas as pd
 from openai_api import OpenAIAPI
@@ -17,6 +16,7 @@ from s3_kit import s3_kit
 from ipfs_kit import ipfs_kit
 import hnswlib
 import pickle
+from security import safe_requests
 
 embedding_models = [
     "text-embedding-ada-002",
@@ -129,9 +129,9 @@ class KNN:
 
         if src == "web3":
             doc_store_uri = "https://"+ doc_store + ".ipfs.dweb.link"
-            this_doc_store = requests.get(doc_store)
+            this_doc_store = safe_requests.get(doc_store)
             doc_index_uri = "https://"+ doc_index + ".ipfs.dweb.link"
-            this_doc_index = requests.get(doc_index)
+            this_doc_index = safe_requests.get(doc_index)
 
             pass
 
@@ -901,7 +901,7 @@ class KNN:
                     this_search_result = search_result
                     this_result_metadata = this_search_result["__data__"]["metadata"]
                     this_result_web3storage = this_result_metadata["web3storage"]
-                    this_result_data = requests.get(this_result_web3storage[0])
+                    this_result_data = safe_requests.get(this_result_web3storage[0])
                     this_result_tokens = self.openai.tokenize(this_result_data.text, None, None, **kwargs)
                     this_result_ctx_start = this_result_metadata["ctx_start"]
                     this_result_ctx_end = this_result_metadata["ctx_end"]

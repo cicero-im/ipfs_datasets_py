@@ -2,7 +2,7 @@ import os
 import sys
 import json
 import w3storage
-import requests
+from security import safe_requests
 
 class Web3StorageAPI:
 
@@ -32,7 +32,7 @@ class Web3StorageAPI:
     def download(self, cid, **kwargs):
         url = "https://" + cid + ".ipfs.w3s.link"
         print(url)
-        results = requests.get(url)
+        results = safe_requests.get(url)
         return results
     
     def upload(self, cname, file, data, **kwargs):
