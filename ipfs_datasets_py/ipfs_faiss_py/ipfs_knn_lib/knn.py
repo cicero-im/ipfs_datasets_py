@@ -17,6 +17,7 @@ from s3_kit import s3_kit
 from ipfs_kit import ipfs_kit
 import hnswlib
 import pickle
+import fickling
 
 embedding_models = [
     "text-embedding-ada-002",
@@ -794,7 +795,7 @@ class KNN:
             self.indexes[bucket][dir][model] = self.build_index(model, data, **kwargs)
 
         if self.indexes[bucket][dir][model] != None:
-            this_index = pickle.load(self.indexes[bucket][dir][model])
+            this_index = fickling.load(self.indexes[bucket][dir][model])
             labels, distances = this_index.knn_query(data, k = top_k)
             node_ids = []
             data_keys = list(data.keys())
