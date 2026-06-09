@@ -1,11 +1,11 @@
-torch==2.0.0
+torch==2.8.0
 llama-cpp-python
 numpy<=1.25.0
 transformers
 sentencepiece
 accelerate
 scipy
-protobuf<=3.20
+protobuf<=7.35.0
 gguf
 openai
 pandas
